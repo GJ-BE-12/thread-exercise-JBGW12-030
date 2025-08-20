@@ -61,6 +61,11 @@ public class App {
 
         thread1.start();
         thread2.start();
+
+        do{//아래는 circular-wait 상태 확인을 위해, 추가로 작성했습니다.
+            Thread.yield();
+        }while(thread1.isAlive() || thread2.isAlive());
+        log.debug(Thread.currentThread().getName() + "종료");
     }
 
 
