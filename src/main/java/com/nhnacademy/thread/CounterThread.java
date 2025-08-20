@@ -18,7 +18,7 @@ import java.util.Objects;
 
 @Slf4j
 //TODO#1 CounterThread는 Thread를 상속 합니다.
-public class CounterThread {
+public class CounterThread extends Thread{
     private final long countMaxSize;
 
     private long count;
@@ -51,7 +51,13 @@ public class CounterThread {
          */
 
         do {
-
+            try {
+                count++;
+                Thread.sleep(1000);
+            } catch (InterruptedException e) {
+                throw new RuntimeException(e);
+            }
+            System.out.printf("thread:%s, count:%d\n",this.getName(),this.count);
         }while (count<countMaxSize);
     }
 }
