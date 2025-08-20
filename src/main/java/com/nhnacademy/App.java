@@ -28,6 +28,12 @@ public class App
         //TODO#1 thread가 실행 후 (1-10 count 증가 후  아래 로그가 출력 됩니다.)
         //thread.join()을 호출 하면 thread가 종료될 때 까지 main thread가 대기하게 됩니다.
 
+        try { //이부분 try-catch 코드블럭, 주석처리시... thread 종료후, main thread 즉시 종료됨 => 아래 로그 출력X
+            thread.join();
+        } catch (InterruptedException e) {
+            throw new RuntimeException(e);
+        }
+
         log.debug("Application exit!");
         log.debug("thread-state:{}",thread.getState());
     }
