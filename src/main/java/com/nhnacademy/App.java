@@ -80,9 +80,9 @@ public class App {
             log.debug(e.getMessage());
         }
 
-        do{//아래는 hold-and-wait 상태 확인을 위해, 추가로 작성했습니다.
+        do {//아래는 hold-and-wait 상태 확인을 위해, 추가로 작성했습니다.
             Thread.yield();
-        }while(thread1.isAlive() || thread2.isAlive() || thread3.isAlive());
+        } while (thread1.isAlive() || thread2.isAlive() || thread3.isAlive());
         log.debug(Thread.currentThread().getName() + "종료");
     }
 
