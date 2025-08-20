@@ -31,6 +31,7 @@ public class CounterIncreaseHandler implements Runnable {
     @Override
     public void run() {
         //TODO#2-2 현제 Thread의 interrupted이 ture <--  while의 종료조건 : interrupt가 발생 했다면 종료 합니다.
+
         while(!Thread.currentThread().isInterrupted()) {
             try {
                 Thread.sleep(1000);
